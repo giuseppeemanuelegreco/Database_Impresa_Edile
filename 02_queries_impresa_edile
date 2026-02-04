@@ -1,0 +1,699 @@
+02_queries_impresa_edile
+=======
+Mostra gli appartamenti in costruzione (in cui si usano o sono stati usati prodotti di muratura)
+=======
+SELECT ap.id AS id_app,
+ ap.indirizzo, 
+ ap.metratura, 
+ ap.stato_lavori, 
+ pm.id AS id_pr_mur, 
+ pm.nome AS nome_pr_mur,
+ um.n_unita, 
+ um.costo_tot
+FROM appartamenti AS ap
+JOIN uso_prodotti_muratura AS um ON ap.id = um.id_appartamenti
+JOIN prodotti_muratura AS pm ON um.id_prodotti_muratura = pm.id
+ORDER BY ap.id ASC;
++--------+----------------------+-----------+--------------+-----------+------------------------------------+---------+-----------+
+| id_app | indirizzo            | metratura | stato_lavori | id_pr_mur | nome_pr_mur                        | n_unita | costo_tot |
++--------+----------------------+-----------+--------------+-----------+------------------------------------+---------+-----------+
+|      2 | Via Milano 2         |     68.75 | in corso     |         1 | Cemento Portland 32,5 N sacco 25kg |      20 |       206 |
+|      2 | Via Milano 2         |     68.75 | in corso     |         3 | Mattone pieno 25x12x6,5 cm         |      50 |       501 |
+|      3 | Via Torino 3         |     75.00 | in corso     |         4 | Mattone forato 25x12x6,5 cm        |     100 |      1000 |
+|      3 | Via Torino 3         |     75.00 | in corso     |         2 | Cemento rapido sacco 25kg          |      15 |       157 |
+|      4 | Via Napoli 4         |     48.20 | sospeso      |         5 | Blocco in cemento 40x20x20 cm      |      30 |       303 |
+|      4 | Via Napoli 4         |     48.20 | sospeso      |         6 | Blocco in laterizio 30x20x20 cm    |      25 |       252 |
+|      5 | Via Firenze 5        |     82.40 | completo     |         8 | Malta premiscelata sacco 25kg      |      60 |       606 |
+|      5 | Via Firenze 5        |     82.40 | completo     |         7 | Calce idrata sacco 20kg            |      40 |       404 |
+|      6 | Via Bologna 6        |     90.00 | in corso     |         9 | Intonaco premiscelato sacco 30kg   |      35 |       358 |
+|      6 | Via Bologna 6        |     90.00 | in corso     |        10 | Rete elettrosaldata 2x1 m          |      10 |      1010 |
+|      8 | Via Palermo 8        |     45.00 | completo     |         3 | Mattone pieno 25x12x6,5 cm         |      45 |       451 |
+|      8 | Via Palermo 8        |     45.00 | completo     |         4 | Mattone forato 25x12x6,5 cm        |      60 |       600 |
+|      9 | Via Venezia 9        |     70.50 | in corso     |         1 | Cemento Portland 32,5 N sacco 25kg |      20 |       206 |
+|      9 | Via Venezia 9        |     70.50 | in corso     |         2 | Cemento rapido sacco 25kg          |      35 |       357 |
+|      9 | Via Venezia 9        |     70.50 | in corso     |         5 | Blocco in cemento 40x20x20 cm      |      15 |       153 |
+|     10 | Via Bari 10          |     85.75 | sospeso      |         3 | Mattone pieno 25x12x6,5 cm         |      40 |       401 |
+|     10 | Via Bari 10          |     85.75 | sospeso      |         6 | Blocco in laterizio 30x20x20 cm    |      20 |       202 |
+|     11 | Via Verona 11        |     95.00 | completo     |         1 | Cemento Portland 32,5 N sacco 25kg |      50 |       506 |
+|     11 | Via Verona 11        |     95.00 | completo     |         2 | Cemento rapido sacco 25kg          |      25 |       257 |
+|     13 | Via Parma 13         |     68.00 | in corso     |         7 | Calce idrata sacco 20kg            |      10 |       104 |
+|     13 | Via Parma 13         |     68.00 | in corso     |         4 | Mattone forato 25x12x6,5 cm        |      30 |       300 |
+|     14 | Via Trieste 14       |     77.50 | completo     |         8 | Malta premiscelata sacco 25kg      |      15 |       156 |
+|     14 | Via Trieste 14       |     77.50 | completo     |         5 | Blocco in cemento 40x20x20 cm      |      20 |       203 |
+|     15 | Via Modena 15        |     49.00 | sospeso      |         9 | Intonaco premiscelato sacco 30kg   |      10 |       108 |
+|     15 | Via Modena 15        |     49.00 | sospeso      |        10 | Rete elettrosaldata 2x1 m          |       5 |       510 |
+|     16 | Via Reggio Emilia 16 |     80.25 | in corso     |         1 | Cemento Portland 32,5 N sacco 25kg |      35 |       356 |
+|     16 | Via Reggio Emilia 16 |     80.25 | in corso     |         2 | Cemento rapido sacco 25kg          |      40 |       407 |
+|     17 | Via Ancona 17        |     92.50 | completo     |         3 | Mattone pieno 25x12x6,5 cm         |      25 |       251 |
+|     17 | Via Ancona 17        |     92.50 | completo     |         4 | Mattone forato 25x12x6,5 cm        |      30 |       300 |
+|     19 | Via Cagliari 19      |     63.00 | in corso     |         5 | Blocco in cemento 40x20x20 cm      |      20 |       203 |
+|     19 | Via Cagliari 19      |     63.00 | in corso     |         6 | Blocco in laterizio 30x20x20 cm    |      15 |       152 |
+|     20 | Via Taranto 20       |     72.25 | sospeso      |         7 | Calce idrata sacco 20kg            |      50 |       504 |
+|     20 | Via Taranto 20       |     72.25 | sospeso      |         8 | Malta premiscelata sacco 25kg      |      20 |       206 |
+|     21 | Via Latina 21        |     50.50 | completo     |         9 | Intonaco premiscelato sacco 30kg   |      10 |       108 |
+|     21 | Via Latina 21        |     50.50 | completo     |        10 | Rete elettrosaldata 2x1 m          |       5 |       510 |
+|     22 | Via Savona 22        |     78.00 | in corso     |         2 | Cemento rapido sacco 25kg          |      25 |       257 |
+|     22 | Via Savona 22        |     78.00 | in corso     |         1 | Cemento Portland 32,5 N sacco 25kg |      30 |       306 |
+|     23 | Via L?Aquila 23      |     88.75 | completo     |         3 | Mattone pieno 25x12x6,5 cm         |      15 |       151 |
+|     23 | Via L?Aquila 23      |     88.75 | completo     |         4 | Mattone forato 25x12x6,5 cm        |      20 |       200 |
+|     25 | Via Rimini 25        |     67.25 | in corso     |         5 | Blocco in cemento 40x20x20 cm      |      25 |       253 |
+|     25 | Via Rimini 25        |     67.25 | in corso     |         6 | Blocco in laterizio 30x20x20 cm    |      30 |       302 |
+|     26 | Via Cuneo 26         |     82.50 | sospeso      |         8 | Malta premiscelata sacco 25kg      |      20 |       206 |
+|     26 | Via Cuneo 26         |     82.50 | sospeso      |         7 | Calce idrata sacco 20kg            |      10 |       104 |
+|     27 | Via Udine 27         |     90.00 | completo     |         9 | Intonaco premiscelato sacco 30kg   |      15 |       158 |
+|     27 | Via Udine 27         |     90.00 | completo     |        10 | Rete elettrosaldata 2x1 m          |      10 |      1010 |
+|     29 | Via Piacenza 29      |     66.00 | in corso     |         2 | Cemento rapido sacco 25kg          |      25 |       257 |
+|     29 | Via Piacenza 29      |     66.00 | in corso     |         1 | Cemento Portland 32,5 N sacco 25kg |      20 |       206 |
+|     30 | Via Mantova 30       |     74.25 | completo     |         3 | Mattone pieno 25x12x6,5 cm         |      30 |       301 |
+|     30 | Via Mantova 30       |     74.25 | completo     |         4 | Mattone forato 25x12x6,5 cm        |      35 |       350 |
++--------+----------------------+-----------+--------------+-----------+------------------------------------+---------+-----------+
+=======
+Mostra gli appartamenti in costruzione (in cui si usano o sono stati usati prodotti di muratura) e NON in costruzione (in cui NON sono stati ancora usati
+prodotti di muratura) 
+======
+SELECT ap.id AS id_app,
+ap.indirizzo, 
+ap.metratura, 
+ap.stato_lavori, 
+pm.id AS id_pr_mur,
+pm.nome AS nome_pr_mur, 
+um.n_unita, 
+um.costo_tot
+FROM appartamenti AS ap
+LEFT JOIN uso_prodotti_muratura AS um ON ap.id = um.id_appartamenti
+LEFT JOIN prodotti_muratura AS pm ON um.id_prodotti_muratura = pm.id
+ORDER BY ap.id ASC;
++--------+----------------------+-----------+---------------+-----------+------------------------------------+---------+-----------+
+| id_app | indirizzo            | metratura | stato_lavori  | id_pr_mur | nome_pr_mur                        | n_unita | costo_tot |
++--------+----------------------+-----------+---------------+-----------+------------------------------------+---------+-----------+
+|      1 | Via Roma 1           |     55.50 | progettazione |      NULL | NULL                               |    NULL |      NULL |
+|      2 | Via Milano 2         |     68.75 | in corso      |         1 | Cemento Portland 32,5 N sacco 25kg |      20 |       206 |
+|      2 | Via Milano 2         |     68.75 | in corso      |         3 | Mattone pieno 25x12x6,5 cm         |      50 |       501 |
+|      3 | Via Torino 3         |     75.00 | in corso      |         2 | Cemento rapido sacco 25kg          |      15 |       157 |
+|      3 | Via Torino 3         |     75.00 | in corso      |         4 | Mattone forato 25x12x6,5 cm        |     100 |      1000 |
+|      4 | Via Napoli 4         |     48.20 | sospeso       |         5 | Blocco in cemento 40x20x20 cm      |      30 |       303 |
+|      4 | Via Napoli 4         |     48.20 | sospeso       |         6 | Blocco in laterizio 30x20x20 cm    |      25 |       252 |
+|      5 | Via Firenze 5        |     82.40 | completo      |         7 | Calce idrata sacco 20kg            |      40 |       404 |
+|      5 | Via Firenze 5        |     82.40 | completo      |         8 | Malta premiscelata sacco 25kg      |      60 |       606 |
+|      6 | Via Bologna 6        |     90.00 | in corso      |         9 | Intonaco premiscelato sacco 30kg   |      35 |       358 |
+|      6 | Via Bologna 6        |     90.00 | in corso      |        10 | Rete elettrosaldata 2x1 m          |      10 |      1010 |
+|      7 | Via Genova 7         |     60.30 | progettazione |      NULL | NULL                               |    NULL |      NULL |
+|      8 | Via Palermo 8        |     45.00 | completo      |         3 | Mattone pieno 25x12x6,5 cm         |      45 |       451 |
+|      8 | Via Palermo 8        |     45.00 | completo      |         4 | Mattone forato 25x12x6,5 cm        |      60 |       600 |
+|      9 | Via Venezia 9        |     70.50 | in corso      |         1 | Cemento Portland 32,5 N sacco 25kg |      20 |       206 |
+|      9 | Via Venezia 9        |     70.50 | in corso      |         2 | Cemento rapido sacco 25kg          |      35 |       357 |
+|      9 | Via Venezia 9        |     70.50 | in corso      |         5 | Blocco in cemento 40x20x20 cm      |      15 |       153 |
+|     10 | Via Bari 10          |     85.75 | sospeso       |         3 | Mattone pieno 25x12x6,5 cm         |      40 |       401 |
+|     10 | Via Bari 10          |     85.75 | sospeso       |         6 | Blocco in laterizio 30x20x20 cm    |      20 |       202 |
+|     11 | Via Verona 11        |     95.00 | completo      |         1 | Cemento Portland 32,5 N sacco 25kg |      50 |       506 |
+|     11 | Via Verona 11        |     95.00 | completo      |         2 | Cemento rapido sacco 25kg          |      25 |       257 |
+|     12 | Via Pisa 12          |     52.25 | progettazione |      NULL | NULL                               |    NULL |      NULL |
+|     13 | Via Parma 13         |     68.00 | in corso      |         4 | Mattone forato 25x12x6,5 cm        |      30 |       300 |
+|     13 | Via Parma 13         |     68.00 | in corso      |         7 | Calce idrata sacco 20kg            |      10 |       104 |
+|     14 | Via Trieste 14       |     77.50 | completo      |         5 | Blocco in cemento 40x20x20 cm      |      20 |       203 |
+|     14 | Via Trieste 14       |     77.50 | completo      |         8 | Malta premiscelata sacco 25kg      |      15 |       156 |
+|     15 | Via Modena 15        |     49.00 | sospeso       |         9 | Intonaco premiscelato sacco 30kg   |      10 |       108 |
+|     15 | Via Modena 15        |     49.00 | sospeso       |        10 | Rete elettrosaldata 2x1 m          |       5 |       510 |
+|     16 | Via Reggio Emilia 16 |     80.25 | in corso      |         1 | Cemento Portland 32,5 N sacco 25kg |      35 |       356 |
+|     16 | Via Reggio Emilia 16 |     80.25 | in corso      |         2 | Cemento rapido sacco 25kg          |      40 |       407 |
+|     17 | Via Ancona 17        |     92.50 | completo      |         3 | Mattone pieno 25x12x6,5 cm         |      25 |       251 |
+|     17 | Via Ancona 17        |     92.50 | completo      |         4 | Mattone forato 25x12x6,5 cm        |      30 |       300 |
+|     18 | Via Lecce 18         |     55.75 | progettazione |      NULL | NULL                               |    NULL |      NULL |
+|     19 | Via Cagliari 19      |     63.00 | in corso      |         5 | Blocco in cemento 40x20x20 cm      |      20 |       203 |
+|     19 | Via Cagliari 19      |     63.00 | in corso      |         6 | Blocco in laterizio 30x20x20 cm    |      15 |       152 |
+|     20 | Via Taranto 20       |     72.25 | sospeso       |         7 | Calce idrata sacco 20kg            |      50 |       504 |
+|     20 | Via Taranto 20       |     72.25 | sospeso       |         8 | Malta premiscelata sacco 25kg      |      20 |       206 |
+|     21 | Via Latina 21        |     50.50 | completo      |         9 | Intonaco premiscelato sacco 30kg   |      10 |       108 |
+|     21 | Via Latina 21        |     50.50 | completo      |        10 | Rete elettrosaldata 2x1 m          |       5 |       510 |
+|     22 | Via Savona 22        |     78.00 | in corso      |         1 | Cemento Portland 32,5 N sacco 25kg |      30 |       306 |
+|     22 | Via Savona 22        |     78.00 | in corso      |         2 | Cemento rapido sacco 25kg          |      25 |       257 |
+|     23 | Via L?Aquila 23      |     88.75 | completo      |         3 | Mattone pieno 25x12x6,5 cm         |      15 |       151 |
+|     23 | Via L?Aquila 23      |     88.75 | completo      |         4 | Mattone forato 25x12x6,5 cm        |      20 |       200 |
+|     24 | Via Pescara 24       |     60.00 | progettazione |      NULL | NULL                               |    NULL |      NULL |
+|     25 | Via Rimini 25        |     67.25 | in corso      |         5 | Blocco in cemento 40x20x20 cm      |      25 |       253 |
+|     25 | Via Rimini 25        |     67.25 | in corso      |         6 | Blocco in laterizio 30x20x20 cm    |      30 |       302 |
+|     26 | Via Cuneo 26         |     82.50 | sospeso       |         7 | Calce idrata sacco 20kg            |      10 |       104 |
+|     26 | Via Cuneo 26         |     82.50 | sospeso       |         8 | Malta premiscelata sacco 25kg      |      20 |       206 |
+|     27 | Via Udine 27         |     90.00 | completo      |         9 | Intonaco premiscelato sacco 30kg   |      15 |       158 |
+|     27 | Via Udine 27         |     90.00 | completo      |        10 | Rete elettrosaldata 2x1 m          |      10 |      1010 |
+|     28 | Via Vercelli 28      |     54.75 | progettazione |      NULL | NULL                               |    NULL |      NULL |
+|     29 | Via Piacenza 29      |     66.00 | in corso      |         1 | Cemento Portland 32,5 N sacco 25kg |      20 |       206 |
+|     29 | Via Piacenza 29      |     66.00 | in corso      |         2 | Cemento rapido sacco 25kg          |      25 |       257 |
+|     30 | Via Mantova 30       |     74.25 | completo      |         3 | Mattone pieno 25x12x6,5 cm         |      30 |       301 |
+|     30 | Via Mantova 30       |     74.25 | completo      |         4 | Mattone forato 25x12x6,5 cm        |      35 |       350 |
++--------+----------------------+-----------+---------------+-----------+------------------------------------+---------+-----------+
+=======
+Mostra i prodotti di muratura che vengono usati e NON per la costruzione degli appartamenti
+=======
+SELECT pm.id AS id_pr_mur,
+pm.nome AS nome_pr_mur,
+ap.id AS id_app, 
+ap.indirizzo, 
+ap.metratura, 
+ap.stato_lavori, 
+um.n_unita, 
+um.costo_tot
+FROM appartamenti AS ap
+RIGHT JOIN uso_prodotti_muratura AS um ON ap.id = um.id_appartamenti
+RIGHT JOIN prodotti_muratura AS pm ON um.id_prodotti_muratura = pm.id
+ORDER BY pm.id ASC;
++-----------+-----------------------------------------+--------+----------------------+-----------+--------------+---------+-----------+
+| id_pr_mur | nome_pr_mur                             | id_app | indirizzo            | metratura | stato_lavori | n_unita | costo_tot |
++-----------+-----------------------------------------+--------+----------------------+-----------+--------------+---------+-----------+
+|         1 | Cemento Portland 32,5 N sacco 25kg      |      2 | Via Milano 2         |     68.75 | in corso     |      20 |       206 |
+|         1 | Cemento Portland 32,5 N sacco 25kg      |      9 | Via Venezia 9        |     70.50 | in corso     |      20 |       206 |
+|         1 | Cemento Portland 32,5 N sacco 25kg      |     11 | Via Verona 11        |     95.00 | completo     |      50 |       506 |
+|         1 | Cemento Portland 32,5 N sacco 25kg      |     16 | Via Reggio Emilia 16 |     80.25 | in corso     |      35 |       356 |
+|         1 | Cemento Portland 32,5 N sacco 25kg      |     22 | Via Savona 22        |     78.00 | in corso     |      30 |       306 |
+|         1 | Cemento Portland 32,5 N sacco 25kg      |     29 | Via Piacenza 29      |     66.00 | in corso     |      20 |       206 |
+|         2 | Cemento rapido sacco 25kg               |      3 | Via Torino 3         |     75.00 | in corso     |      15 |       157 |
+|         2 | Cemento rapido sacco 25kg               |      9 | Via Venezia 9        |     70.50 | in corso     |      35 |       357 |
+|         2 | Cemento rapido sacco 25kg               |     11 | Via Verona 11        |     95.00 | completo     |      25 |       257 |
+|         2 | Cemento rapido sacco 25kg               |     16 | Via Reggio Emilia 16 |     80.25 | in corso     |      40 |       407 |
+|         2 | Cemento rapido sacco 25kg               |     22 | Via Savona 22        |     78.00 | in corso     |      25 |       257 |
+|         2 | Cemento rapido sacco 25kg               |     29 | Via Piacenza 29      |     66.00 | in corso     |      25 |       257 |
+|         3 | Mattone pieno 25x12x6,5 cm              |      2 | Via Milano 2         |     68.75 | in corso     |      50 |       501 |
+|         3 | Mattone pieno 25x12x6,5 cm              |      8 | Via Palermo 8        |     45.00 | completo     |      45 |       451 |
+|         3 | Mattone pieno 25x12x6,5 cm              |     10 | Via Bari 10          |     85.75 | sospeso      |      40 |       401 |
+|         3 | Mattone pieno 25x12x6,5 cm              |     17 | Via Ancona 17        |     92.50 | completo     |      25 |       251 |
+|         3 | Mattone pieno 25x12x6,5 cm              |     23 | Via L?Aquila 23      |     88.75 | completo     |      15 |       151 |
+|         3 | Mattone pieno 25x12x6,5 cm              |     30 | Via Mantova 30       |     74.25 | completo     |      30 |       301 |
+|         4 | Mattone forato 25x12x6,5 cm             |      3 | Via Torino 3         |     75.00 | in corso     |     100 |      1000 |
+|         4 | Mattone forato 25x12x6,5 cm             |      8 | Via Palermo 8        |     45.00 | completo     |      60 |       600 |
+|         4 | Mattone forato 25x12x6,5 cm             |     13 | Via Parma 13         |     68.00 | in corso     |      30 |       300 |
+|         4 | Mattone forato 25x12x6,5 cm             |     17 | Via Ancona 17        |     92.50 | completo     |      30 |       300 |
+|         4 | Mattone forato 25x12x6,5 cm             |     23 | Via L?Aquila 23      |     88.75 | completo     |      20 |       200 |
+|         4 | Mattone forato 25x12x6,5 cm             |     30 | Via Mantova 30       |     74.25 | completo     |      35 |       350 |
+|         5 | Blocco in cemento 40x20x20 cm           |      4 | Via Napoli 4         |     48.20 | sospeso      |      30 |       303 |
+|         5 | Blocco in cemento 40x20x20 cm           |      9 | Via Venezia 9        |     70.50 | in corso     |      15 |       153 |
+|         5 | Blocco in cemento 40x20x20 cm           |     14 | Via Trieste 14       |     77.50 | completo     |      20 |       203 |
+|         5 | Blocco in cemento 40x20x20 cm           |     19 | Via Cagliari 19      |     63.00 | in corso     |      20 |       203 |
+|         5 | Blocco in cemento 40x20x20 cm           |     25 | Via Rimini 25        |     67.25 | in corso     |      25 |       253 |
+|         6 | Blocco in laterizio 30x20x20 cm         |      4 | Via Napoli 4         |     48.20 | sospeso      |      25 |       252 |
+|         6 | Blocco in laterizio 30x20x20 cm         |     10 | Via Bari 10          |     85.75 | sospeso      |      20 |       202 |
+|         6 | Blocco in laterizio 30x20x20 cm         |     19 | Via Cagliari 19      |     63.00 | in corso     |      15 |       152 |
+|         6 | Blocco in laterizio 30x20x20 cm         |     25 | Via Rimini 25        |     67.25 | in corso     |      30 |       302 |
+|         7 | Calce idrata sacco 20kg                 |      5 | Via Firenze 5        |     82.40 | completo     |      40 |       404 |
+|         7 | Calce idrata sacco 20kg                 |     13 | Via Parma 13         |     68.00 | in corso     |      10 |       104 |
+|         7 | Calce idrata sacco 20kg                 |     20 | Via Taranto 20       |     72.25 | sospeso      |      50 |       504 |
+|         7 | Calce idrata sacco 20kg                 |     26 | Via Cuneo 26         |     82.50 | sospeso      |      10 |       104 |
+|         8 | Malta premiscelata sacco 25kg           |      5 | Via Firenze 5        |     82.40 | completo     |      60 |       606 |
+|         8 | Malta premiscelata sacco 25kg           |     14 | Via Trieste 14       |     77.50 | completo     |      15 |       156 |
+|         8 | Malta premiscelata sacco 25kg           |     20 | Via Taranto 20       |     72.25 | sospeso      |      20 |       206 |
+|         8 | Malta premiscelata sacco 25kg           |     26 | Via Cuneo 26         |     82.50 | sospeso      |      20 |       206 |
+|         9 | Intonaco premiscelato sacco 30kg        |      6 | Via Bologna 6        |     90.00 | in corso     |      35 |       358 |
+|         9 | Intonaco premiscelato sacco 30kg        |     15 | Via Modena 15        |     49.00 | sospeso      |      10 |       108 |
+|         9 | Intonaco premiscelato sacco 30kg        |     21 | Via Latina 21        |     50.50 | completo     |      10 |       108 |
+|         9 | Intonaco premiscelato sacco 30kg        |     27 | Via Udine 27         |     90.00 | completo     |      15 |       158 |
+|        10 | Rete elettrosaldata 2x1 m               |      6 | Via Bologna 6        |     90.00 | in corso     |      10 |      1010 |
+|        10 | Rete elettrosaldata 2x1 m               |     15 | Via Modena 15        |     49.00 | sospeso      |       5 |       510 |
+|        10 | Rete elettrosaldata 2x1 m               |     21 | Via Latina 21        |     50.50 | completo     |       5 |       510 |
+|        10 | Rete elettrosaldata 2x1 m               |     27 | Via Udine 27         |     90.00 | completo     |      10 |      1010 |
+|        11 | Sabbia edilizia lavata sacco 25kg       |   NULL | NULL                 |      NULL | NULL         |    NULL |      NULL |
+|        12 | Ghiaia fine per calcestruzzo sacco 25kg |   NULL | NULL                 |      NULL | NULL         |    NULL |      NULL |
++-----------+-----------------------------------------+--------+----------------------+-----------+--------------+---------+-----------+
+=======
+Mostra i prodotti di pittura che vengono usati e NON per la costruzione degli appartamenti
+=======
+SELECT pp.id AS id_pr_pit,
+pp.nome AS nome_pr_pit,
+ap.id AS id_app, 
+ap.indirizzo, 
+ap.metratura, 
+ap.stato_lavori, 
+up.n_unita, 
+up.costo_tot
+FROM appartamenti AS ap
+RIGHT JOIN uso_prodotti_pittura AS up ON ap.id = up.id_appartamenti
+RIGHT JOIN prodotti_pittura AS pp ON up.id_prodotti_pittura = pp.id
+ORDER BY pp.id ASC;
++-----------+------------------------------------+--------+----------------------+-----------+--------------+---------+-----------+
+| id_pr_pit | nome_pr_pit                        | id_app | indirizzo            | metratura | stato_lavori | n_unita | costo_tot |
++-----------+------------------------------------+--------+----------------------+-----------+--------------+---------+-----------+
+|         1 | Idropittura traspirante interna    |      2 | Via Milano 2         |     68.75 | in corso     |      10 |       185 |
+|         1 | Idropittura traspirante interna    |      8 | Via Palermo 8        |     45.00 | completo     |       5 |        93 |
+|         1 | Idropittura traspirante interna    |     13 | Via Parma 13         |     68.00 | in corso     |       8 |       148 |
+|         1 | Idropittura traspirante interna    |     19 | Via Cagliari 19      |     63.00 | in corso     |       7 |       130 |
+|         1 | Idropittura traspirante interna    |     23 | Via L?Aquila 23      |     88.75 | completo     |       8 |       148 |
+|         1 | Idropittura traspirante interna    |     29 | Via Piacenza 29      |     66.00 | in corso     |       8 |       148 |
+|         2 | Idropittura lavabile supercoprente |      3 | Via Torino 3         |     75.00 | in corso     |       8 |       192 |
+|         2 | Idropittura lavabile supercoprente |      8 | Via Palermo 8        |     45.00 | completo     |       8 |       192 |
+|         2 | Idropittura lavabile supercoprente |     13 | Via Parma 13         |     68.00 | in corso     |       6 |       144 |
+|         2 | Idropittura lavabile supercoprente |     19 | Via Cagliari 19      |     63.00 | in corso     |       6 |       144 |
+|         2 | Idropittura lavabile supercoprente |     23 | Via L?Aquila 23      |     88.75 | completo     |       7 |       168 |
+|         2 | Idropittura lavabile supercoprente |     29 | Via Piacenza 29      |     66.00 | in corso     |       5 |       120 |
+|         3 | Smalto acrilico all?acqua          |      2 | Via Milano 2         |     68.75 | in corso     |       5 |       113 |
+|         3 | Smalto acrilico all?acqua          |      9 | Via Venezia 9        |     70.50 | in corso     |       7 |       158 |
+|         3 | Smalto acrilico all?acqua          |     14 | Via Trieste 14       |     77.50 | completo     |       9 |       203 |
+|         3 | Smalto acrilico all?acqua          |     20 | Via Taranto 20       |     72.25 | sospeso      |       5 |       113 |
+|         3 | Smalto acrilico all?acqua          |     25 | Via Rimini 25        |     67.25 | in corso     |       6 |       135 |
+|         3 | Smalto acrilico all?acqua          |     30 | Via Mantova 30       |     74.25 | completo     |       9 |       203 |
+|         4 | Smalto acrilico all?acqua          |      3 | Via Torino 3         |     75.00 | in corso     |       6 |       138 |
+|         4 | Smalto acrilico all?acqua          |      9 | Via Venezia 9        |     70.50 | in corso     |      10 |       230 |
+|         4 | Smalto acrilico all?acqua          |     14 | Via Trieste 14       |     77.50 | completo     |       7 |       161 |
+|         4 | Smalto acrilico all?acqua          |     20 | Via Taranto 20       |     72.25 | sospeso      |       8 |       184 |
+|         4 | Smalto acrilico all?acqua          |     25 | Via Rimini 25        |     67.25 | in corso     |       4 |        92 |
+|         4 | Smalto acrilico all?acqua          |     30 | Via Mantova 30       |     74.25 | completo     |       6 |       138 |
+|         5 | Smalto sintetico lucido            |      4 | Via Napoli 4         |     48.20 | sospeso      |      12 |       312 |
+|         5 | Smalto sintetico lucido            |     10 | Via Bari 10          |     85.75 | sospeso      |       6 |       156 |
+|         5 | Smalto sintetico lucido            |     15 | Via Modena 15        |     49.00 | sospeso      |       5 |       130 |
+|         5 | Smalto sintetico lucido            |     21 | Via Latina 21        |     50.50 | completo     |       9 |       234 |
+|         5 | Smalto sintetico lucido            |     26 | Via Cuneo 26         |     82.50 | sospeso      |       5 |       130 |
+|         6 | Pittura antimuffa                  |      4 | Via Napoli 4         |     48.20 | sospeso      |       7 |       196 |
+|         6 | Pittura antimuffa                  |     10 | Via Bari 10          |     85.75 | sospeso      |       9 |       252 |
+|         6 | Pittura antimuffa                  |     15 | Via Modena 15        |     49.00 | sospeso      |       4 |       112 |
+|         6 | Pittura antimuffa                  |     21 | Via Latina 21        |     50.50 | completo     |       3 |        84 |
+|         6 | Pittura antimuffa                  |     26 | Via Cuneo 26         |     82.50 | sospeso      |       3 |        84 |
+|         7 | Pittura silossanica per esterni    |      5 | Via Firenze 5        |     82.40 | completo     |       9 |       288 |
+|         7 | Pittura silossanica per esterni    |     11 | Via Verona 11        |     95.00 | completo     |      10 |       320 |
+|         7 | Pittura silossanica per esterni    |     16 | Via Reggio Emilia 16 |     80.25 | in corso     |       6 |       192 |
+|         7 | Pittura silossanica per esterni    |     22 | Via Savona 22        |     78.00 | in corso     |       6 |       192 |
+|         7 | Pittura silossanica per esterni    |     27 | Via Udine 27         |     90.00 | completo     |       7 |       224 |
+|         8 | Finitura decorativa spatolata      |      5 | Via Firenze 5        |     82.40 | completo     |       4 |       140 |
+|         8 | Finitura decorativa spatolata      |     11 | Via Verona 11        |     95.00 | completo     |       3 |       105 |
+|         8 | Finitura decorativa spatolata      |     16 | Via Reggio Emilia 16 |     80.25 | in corso     |       8 |       280 |
+|         8 | Finitura decorativa spatolata      |     22 | Via Savona 22        |     78.00 | in corso     |       5 |       175 |
+|         8 | Finitura decorativa spatolata      |     27 | Via Udine 27         |     90.00 | completo     |       6 |       210 |
+|         9 | Fissativo acrilico murale          |      6 | Via Bologna 6        |     90.00 | in corso     |       3 |        45 |
+|         9 | Fissativo acrilico murale          |     17 | Via Ancona 17        |     92.50 | completo     |       5 |        75 |
+|        10 | Pittura al quarzo per esterni      |      6 | Via Bologna 6        |     90.00 | in corso     |       6 |       180 |
+|        10 | Pittura al quarzo per esterni      |     17 | Via Ancona 17        |     92.50 | completo     |       4 |       120 |
+|        11 | Smalto antiruggine all?acqua       |   NULL | NULL                 |      NULL | NULL         |    NULL |      NULL |
+|        12 | Idropittura termoisolante          |   NULL | NULL                 |      NULL | NULL         |    NULL |      NULL |
+|        13 | Fondo aggrappante universale       |   NULL | NULL                 |      NULL | NULL         |    NULL |      NULL |
++-----------+------------------------------------+--------+----------------------+-----------+--------------+---------+-----------+
+=======
+Quali sono i prodotti di pittura NON in grado di coprire l'intera metratura degli appartamenti
+=======
+SELECT
+pp.nome AS nome_pr_pit,
+pp.resa,
+ap.indirizzo,
+ap.metratura
+FROM prodotti_pittura AS pp
+JOIN appartamenti AS ap ON pp.resa < ap.metratura;
++------------------------------------+-------+----------------------+-----------+
+| nome_pr_pit                        | resa  | indirizzo            | metratura |
++------------------------------------+-------+----------------------+-----------+
+| Fondo aggrappante universale       |  9.00 | Via Roma 1           |     55.50 |
+| Idropittura termoisolante          |  4.50 | Via Roma 1           |     55.50 |
+| Smalto antiruggine all?acqua       | 11.00 | Via Roma 1           |     55.50 |
+| Pittura al quarzo per esterni      |  6.00 | Via Roma 1           |     55.50 |
+| Fissativo acrilico murale          | 12.00 | Via Roma 1           |     55.50 |
+| Finitura decorativa spatolata      |  5.00 | Via Roma 1           |     55.50 |
+| Pittura silossanica per esterni    |  6.50 | Via Roma 1           |     55.50 |
+| Pittura antimuffa                  |  7.50 | Via Roma 1           |     55.50 |
+| Smalto sintetico lucido            | 11.00 | Via Roma 1           |     55.50 |
+| Smalto acrilico all?acqua          | 12.00 | Via Roma 1           |     55.50 |
+| Smalto acrilico all?acqua          | 12.00 | Via Roma 1           |     55.50 |
+| Idropittura lavabile supercoprente | 10.00 | Via Roma 1           |     55.50 |
+| Idropittura traspirante interna    |  8.00 | Via Roma 1           |     55.50 |
+| Fondo aggrappante universale       |  9.00 | Via Milano 2         |     68.75 |
+| Idropittura termoisolante          |  4.50 | Via Milano 2         |     68.75 |
+| Smalto antiruggine all?acqua       | 11.00 | Via Milano 2         |     68.75 |
+| Pittura al quarzo per esterni      |  6.00 | Via Milano 2         |     68.75 |
+| Fissativo acrilico murale          | 12.00 | Via Milano 2         |     68.75 |
+| Finitura decorativa spatolata      |  5.00 | Via Milano 2         |     68.75 |
+| Pittura silossanica per esterni    |  6.50 | Via Milano 2         |     68.75 |
+| Pittura antimuffa                  |  7.50 | Via Milano 2         |     68.75 |
+| Smalto sintetico lucido            | 11.00 | Via Milano 2         |     68.75 |
+| Smalto acrilico all?acqua          | 12.00 | Via Milano 2         |     68.75 |
+| Smalto acrilico all?acqua          | 12.00 | Via Milano 2         |     68.75 |
+| Idropittura lavabile supercoprente | 10.00 | Via Milano 2         |     68.75 |
+| Idropittura traspirante interna    |  8.00 | Via Milano 2         |     68.75 |
+| Fondo aggrappante universale       |  9.00 | Via Torino 3         |     75.00 |
+| Idropittura termoisolante          |  4.50 | Via Torino 3         |     75.00 |
+| Smalto antiruggine all?acqua       | 11.00 | Via Torino 3         |     75.00 |
+| Pittura al quarzo per esterni      |  6.00 | Via Torino 3         |     75.00 |
+| Fissativo acrilico murale          | 12.00 | Via Torino 3         |     75.00 |
+| Finitura decorativa spatolata      |  5.00 | Via Torino 3         |     75.00 |
+| Pittura silossanica per esterni    |  6.50 | Via Torino 3         |     75.00 |
+| Pittura antimuffa                  |  7.50 | Via Torino 3         |     75.00 |
+| Smalto sintetico lucido            | 11.00 | Via Torino 3         |     75.00 |
+| Smalto acrilico all?acqua          | 12.00 | Via Torino 3         |     75.00 |
+| Smalto acrilico all?acqua          | 12.00 | Via Torino 3         |     75.00 |
+| Idropittura lavabile supercoprente | 10.00 | Via Torino 3         |     75.00 |
+| Idropittura traspirante interna    |  8.00 | Via Torino 3         |     75.00 |
+| Fondo aggrappante universale       |  9.00 | Via Napoli 4         |     48.20 |
+| Idropittura termoisolante          |  4.50 | Via Napoli 4         |     48.20 |
+| Smalto antiruggine all?acqua       | 11.00 | Via Napoli 4         |     48.20 |
+| Pittura al quarzo per esterni      |  6.00 | Via Napoli 4         |     48.20 |
+| Fissativo acrilico murale          | 12.00 | Via Napoli 4         |     48.20 |
+| Finitura decorativa spatolata      |  5.00 | Via Napoli 4         |     48.20 |
+| Pittura silossanica per esterni    |  6.50 | Via Napoli 4         |     48.20 |
+| Pittura antimuffa                  |  7.50 | Via Napoli 4         |     48.20 |
+| Smalto sintetico lucido            | 11.00 | Via Napoli 4         |     48.20 |
+| Smalto acrilico all?acqua          | 12.00 | Via Napoli 4         |     48.20 |
+| Smalto acrilico all?acqua          | 12.00 | Via Napoli 4         |     48.20 |
+| Idropittura lavabile supercoprente | 10.00 | Via Napoli 4         |     48.20 |
+| Idropittura traspirante interna    |  8.00 | Via Napoli 4         |     48.20 |
+| Fondo aggrappante universale       |  9.00 | Via Firenze 5        |     82.40 |
+| Idropittura termoisolante          |  4.50 | Via Firenze 5        |     82.40 |
+| Smalto antiruggine all?acqua       | 11.00 | Via Firenze 5        |     82.40 |
+| Pittura al quarzo per esterni      |  6.00 | Via Firenze 5        |     82.40 |
+| Fissativo acrilico murale          | 12.00 | Via Firenze 5        |     82.40 |
+| Finitura decorativa spatolata      |  5.00 | Via Firenze 5        |     82.40 |
+| Pittura silossanica per esterni    |  6.50 | Via Firenze 5        |     82.40 |
+| Pittura antimuffa                  |  7.50 | Via Firenze 5        |     82.40 |
+| Smalto sintetico lucido            | 11.00 | Via Firenze 5        |     82.40 |
+| Smalto acrilico all?acqua          | 12.00 | Via Firenze 5        |     82.40 |
+| Smalto acrilico all?acqua          | 12.00 | Via Firenze 5        |     82.40 |
+| Idropittura lavabile supercoprente | 10.00 | Via Firenze 5        |     82.40 |
+| Idropittura traspirante interna    |  8.00 | Via Firenze 5        |     82.40 |
+| Fondo aggrappante universale       |  9.00 | Via Bologna 6        |     90.00 |
+| Idropittura termoisolante          |  4.50 | Via Bologna 6        |     90.00 |
+| Smalto antiruggine all?acqua       | 11.00 | Via Bologna 6        |     90.00 |
+| Pittura al quarzo per esterni      |  6.00 | Via Bologna 6        |     90.00 |
+| Fissativo acrilico murale          | 12.00 | Via Bologna 6        |     90.00 |
+| Finitura decorativa spatolata      |  5.00 | Via Bologna 6        |     90.00 |
+| Pittura silossanica per esterni    |  6.50 | Via Bologna 6        |     90.00 |
+| Pittura antimuffa                  |  7.50 | Via Bologna 6        |     90.00 |
+| Smalto sintetico lucido            | 11.00 | Via Bologna 6        |     90.00 |
+| Smalto acrilico all?acqua          | 12.00 | Via Bologna 6        |     90.00 |
+| Smalto acrilico all?acqua          | 12.00 | Via Bologna 6        |     90.00 |
+| Idropittura lavabile supercoprente | 10.00 | Via Bologna 6        |     90.00 |
+| Idropittura traspirante interna    |  8.00 | Via Bologna 6        |     90.00 |
+| Fondo aggrappante universale       |  9.00 | Via Genova 7         |     60.30 |
+| Idropittura termoisolante          |  4.50 | Via Genova 7         |     60.30 |
+| Smalto antiruggine all?acqua       | 11.00 | Via Genova 7         |     60.30 |
+| Pittura al quarzo per esterni      |  6.00 | Via Genova 7         |     60.30 |
+| Fissativo acrilico murale          | 12.00 | Via Genova 7         |     60.30 |
+| Finitura decorativa spatolata      |  5.00 | Via Genova 7         |     60.30 |
+| Pittura silossanica per esterni    |  6.50 | Via Genova 7         |     60.30 |
+| Pittura antimuffa                  |  7.50 | Via Genova 7         |     60.30 |
+| Smalto sintetico lucido            | 11.00 | Via Genova 7         |     60.30 |
+| Smalto acrilico all?acqua          | 12.00 | Via Genova 7         |     60.30 |
+| Smalto acrilico all?acqua          | 12.00 | Via Genova 7         |     60.30 |
+| Idropittura lavabile supercoprente | 10.00 | Via Genova 7         |     60.30 |
+| Idropittura traspirante interna    |  8.00 | Via Genova 7         |     60.30 |
+| Fondo aggrappante universale       |  9.00 | Via Palermo 8        |     45.00 |
+| Idropittura termoisolante          |  4.50 | Via Palermo 8        |     45.00 |
+| Smalto antiruggine all?acqua       | 11.00 | Via Palermo 8        |     45.00 |
+| Pittura al quarzo per esterni      |  6.00 | Via Palermo 8        |     45.00 |
+| Fissativo acrilico murale          | 12.00 | Via Palermo 8        |     45.00 |
+| Finitura decorativa spatolata      |  5.00 | Via Palermo 8        |     45.00 |
+| Pittura silossanica per esterni    |  6.50 | Via Palermo 8        |     45.00 |
+| Pittura antimuffa                  |  7.50 | Via Palermo 8        |     45.00 |
+| Smalto sintetico lucido            | 11.00 | Via Palermo 8        |     45.00 |
+| Smalto acrilico all?acqua          | 12.00 | Via Palermo 8        |     45.00 |
+| Smalto acrilico all?acqua          | 12.00 | Via Palermo 8        |     45.00 |
+| Idropittura lavabile supercoprente | 10.00 | Via Palermo 8        |     45.00 |
+| Idropittura traspirante interna    |  8.00 | Via Palermo 8        |     45.00 |
+| Fondo aggrappante universale       |  9.00 | Via Venezia 9        |     70.50 |
+| Idropittura termoisolante          |  4.50 | Via Venezia 9        |     70.50 |
+| Smalto antiruggine all?acqua       | 11.00 | Via Venezia 9        |     70.50 |
+| Pittura al quarzo per esterni      |  6.00 | Via Venezia 9        |     70.50 |
+| Fissativo acrilico murale          | 12.00 | Via Venezia 9        |     70.50 |
+| Finitura decorativa spatolata      |  5.00 | Via Venezia 9        |     70.50 |
+| Pittura silossanica per esterni    |  6.50 | Via Venezia 9        |     70.50 |
+| Pittura antimuffa                  |  7.50 | Via Venezia 9        |     70.50 |
+| Smalto sintetico lucido            | 11.00 | Via Venezia 9        |     70.50 |
+| Smalto acrilico all?acqua          | 12.00 | Via Venezia 9        |     70.50 |
+| Smalto acrilico all?acqua          | 12.00 | Via Venezia 9        |     70.50 |
+| Idropittura lavabile supercoprente | 10.00 | Via Venezia 9        |     70.50 |
+| Idropittura traspirante interna    |  8.00 | Via Venezia 9        |     70.50 |
+| Fondo aggrappante universale       |  9.00 | Via Bari 10          |     85.75 |
+| Idropittura termoisolante          |  4.50 | Via Bari 10          |     85.75 |
+| Smalto antiruggine all?acqua       | 11.00 | Via Bari 10          |     85.75 |
+| Pittura al quarzo per esterni      |  6.00 | Via Bari 10          |     85.75 |
+| Fissativo acrilico murale          | 12.00 | Via Bari 10          |     85.75 |
+| Finitura decorativa spatolata      |  5.00 | Via Bari 10          |     85.75 |
+| Pittura silossanica per esterni    |  6.50 | Via Bari 10          |     85.75 |
+| Pittura antimuffa                  |  7.50 | Via Bari 10          |     85.75 |
+| Smalto sintetico lucido            | 11.00 | Via Bari 10          |     85.75 |
+| Smalto acrilico all?acqua          | 12.00 | Via Bari 10          |     85.75 |
+| Smalto acrilico all?acqua          | 12.00 | Via Bari 10          |     85.75 |
+| Idropittura lavabile supercoprente | 10.00 | Via Bari 10          |     85.75 |
+| Idropittura traspirante interna    |  8.00 | Via Bari 10          |     85.75 |
+| Fondo aggrappante universale       |  9.00 | Via Verona 11        |     95.00 |
+| Idropittura termoisolante          |  4.50 | Via Verona 11        |     95.00 |
+| Smalto antiruggine all?acqua       | 11.00 | Via Verona 11        |     95.00 |
+| Pittura al quarzo per esterni      |  6.00 | Via Verona 11        |     95.00 |
+| Fissativo acrilico murale          | 12.00 | Via Verona 11        |     95.00 |
+| Finitura decorativa spatolata      |  5.00 | Via Verona 11        |     95.00 |
+| Pittura silossanica per esterni    |  6.50 | Via Verona 11        |     95.00 |
+| Pittura antimuffa                  |  7.50 | Via Verona 11        |     95.00 |
+| Smalto sintetico lucido            | 11.00 | Via Verona 11        |     95.00 |
+| Smalto acrilico all?acqua          | 12.00 | Via Verona 11        |     95.00 |
+| Smalto acrilico all?acqua          | 12.00 | Via Verona 11        |     95.00 |
+| Idropittura lavabile supercoprente | 10.00 | Via Verona 11        |     95.00 |
+| Idropittura traspirante interna    |  8.00 | Via Verona 11        |     95.00 |
+| Fondo aggrappante universale       |  9.00 | Via Pisa 12          |     52.25 |
+| Idropittura termoisolante          |  4.50 | Via Pisa 12          |     52.25 |
+| Smalto antiruggine all?acqua       | 11.00 | Via Pisa 12          |     52.25 |
+| Pittura al quarzo per esterni      |  6.00 | Via Pisa 12          |     52.25 |
+| Fissativo acrilico murale          | 12.00 | Via Pisa 12          |     52.25 |
+| Finitura decorativa spatolata      |  5.00 | Via Pisa 12          |     52.25 |
+| Pittura silossanica per esterni    |  6.50 | Via Pisa 12          |     52.25 |
+| Pittura antimuffa                  |  7.50 | Via Pisa 12          |     52.25 |
+| Smalto sintetico lucido            | 11.00 | Via Pisa 12          |     52.25 |
+| Smalto acrilico all?acqua          | 12.00 | Via Pisa 12          |     52.25 |
+| Smalto acrilico all?acqua          | 12.00 | Via Pisa 12          |     52.25 |
+| Idropittura lavabile supercoprente | 10.00 | Via Pisa 12          |     52.25 |
+| Idropittura traspirante interna    |  8.00 | Via Pisa 12          |     52.25 |
+| Fondo aggrappante universale       |  9.00 | Via Parma 13         |     68.00 |
+| Idropittura termoisolante          |  4.50 | Via Parma 13         |     68.00 |
+| Smalto antiruggine all?acqua       | 11.00 | Via Parma 13         |     68.00 |
+| Pittura al quarzo per esterni      |  6.00 | Via Parma 13         |     68.00 |
+| Fissativo acrilico murale          | 12.00 | Via Parma 13         |     68.00 |
+| Finitura decorativa spatolata      |  5.00 | Via Parma 13         |     68.00 |
+| Pittura silossanica per esterni    |  6.50 | Via Parma 13         |     68.00 |
+| Pittura antimuffa                  |  7.50 | Via Parma 13         |     68.00 |
+| Smalto sintetico lucido            | 11.00 | Via Parma 13         |     68.00 |
+| Smalto acrilico all?acqua          | 12.00 | Via Parma 13         |     68.00 |
+| Smalto acrilico all?acqua          | 12.00 | Via Parma 13         |     68.00 |
+| Idropittura lavabile supercoprente | 10.00 | Via Parma 13         |     68.00 |
+| Idropittura traspirante interna    |  8.00 | Via Parma 13         |     68.00 |
+| Fondo aggrappante universale       |  9.00 | Via Trieste 14       |     77.50 |
+| Idropittura termoisolante          |  4.50 | Via Trieste 14       |     77.50 |
+| Smalto antiruggine all?acqua       | 11.00 | Via Trieste 14       |     77.50 |
+| Pittura al quarzo per esterni      |  6.00 | Via Trieste 14       |     77.50 |
+| Fissativo acrilico murale          | 12.00 | Via Trieste 14       |     77.50 |
+| Finitura decorativa spatolata      |  5.00 | Via Trieste 14       |     77.50 |
+| Pittura silossanica per esterni    |  6.50 | Via Trieste 14       |     77.50 |
+| Pittura antimuffa                  |  7.50 | Via Trieste 14       |     77.50 |
+| Smalto sintetico lucido            | 11.00 | Via Trieste 14       |     77.50 |
+| Smalto acrilico all?acqua          | 12.00 | Via Trieste 14       |     77.50 |
+| Smalto acrilico all?acqua          | 12.00 | Via Trieste 14       |     77.50 |
+| Idropittura lavabile supercoprente | 10.00 | Via Trieste 14       |     77.50 |
+| Idropittura traspirante interna    |  8.00 | Via Trieste 14       |     77.50 |
+| Fondo aggrappante universale       |  9.00 | Via Modena 15        |     49.00 |
+| Idropittura termoisolante          |  4.50 | Via Modena 15        |     49.00 |
+| Smalto antiruggine all?acqua       | 11.00 | Via Modena 15        |     49.00 |
+| Pittura al quarzo per esterni      |  6.00 | Via Modena 15        |     49.00 |
+| Fissativo acrilico murale          | 12.00 | Via Modena 15        |     49.00 |
+| Finitura decorativa spatolata      |  5.00 | Via Modena 15        |     49.00 |
+| Pittura silossanica per esterni    |  6.50 | Via Modena 15        |     49.00 |
+| Pittura antimuffa                  |  7.50 | Via Modena 15        |     49.00 |
+| Smalto sintetico lucido            | 11.00 | Via Modena 15        |     49.00 |
+| Smalto acrilico all?acqua          | 12.00 | Via Modena 15        |     49.00 |
+| Smalto acrilico all?acqua          | 12.00 | Via Modena 15        |     49.00 |
+| Idropittura lavabile supercoprente | 10.00 | Via Modena 15        |     49.00 |
+| Idropittura traspirante interna    |  8.00 | Via Modena 15        |     49.00 |
+| Fondo aggrappante universale       |  9.00 | Via Reggio Emilia 16 |     80.25 |
+| Idropittura termoisolante          |  4.50 | Via Reggio Emilia 16 |     80.25 |
+| Smalto antiruggine all?acqua       | 11.00 | Via Reggio Emilia 16 |     80.25 |
+| Pittura al quarzo per esterni      |  6.00 | Via Reggio Emilia 16 |     80.25 |
+| Fissativo acrilico murale          | 12.00 | Via Reggio Emilia 16 |     80.25 |
+| Finitura decorativa spatolata      |  5.00 | Via Reggio Emilia 16 |     80.25 |
+| Pittura silossanica per esterni    |  6.50 | Via Reggio Emilia 16 |     80.25 |
+| Pittura antimuffa                  |  7.50 | Via Reggio Emilia 16 |     80.25 |
+| Smalto sintetico lucido            | 11.00 | Via Reggio Emilia 16 |     80.25 |
+| Smalto acrilico all?acqua          | 12.00 | Via Reggio Emilia 16 |     80.25 |
+| Smalto acrilico all?acqua          | 12.00 | Via Reggio Emilia 16 |     80.25 |
+| Idropittura lavabile supercoprente | 10.00 | Via Reggio Emilia 16 |     80.25 |
+| Idropittura traspirante interna    |  8.00 | Via Reggio Emilia 16 |     80.25 |
+| Fondo aggrappante universale       |  9.00 | Via Ancona 17        |     92.50 |
+| Idropittura termoisolante          |  4.50 | Via Ancona 17        |     92.50 |
+| Smalto antiruggine all?acqua       | 11.00 | Via Ancona 17        |     92.50 |
+| Pittura al quarzo per esterni      |  6.00 | Via Ancona 17        |     92.50 |
+| Fissativo acrilico murale          | 12.00 | Via Ancona 17        |     92.50 |
+| Finitura decorativa spatolata      |  5.00 | Via Ancona 17        |     92.50 |
+| Pittura silossanica per esterni    |  6.50 | Via Ancona 17        |     92.50 |
+| Pittura antimuffa                  |  7.50 | Via Ancona 17        |     92.50 |
+| Smalto sintetico lucido            | 11.00 | Via Ancona 17        |     92.50 |
+| Smalto acrilico all?acqua          | 12.00 | Via Ancona 17        |     92.50 |
+| Smalto acrilico all?acqua          | 12.00 | Via Ancona 17        |     92.50 |
+| Idropittura lavabile supercoprente | 10.00 | Via Ancona 17        |     92.50 |
+| Idropittura traspirante interna    |  8.00 | Via Ancona 17        |     92.50 |
+| Fondo aggrappante universale       |  9.00 | Via Lecce 18         |     55.75 |
+| Idropittura termoisolante          |  4.50 | Via Lecce 18         |     55.75 |
+| Smalto antiruggine all?acqua       | 11.00 | Via Lecce 18         |     55.75 |
+| Pittura al quarzo per esterni      |  6.00 | Via Lecce 18         |     55.75 |
+| Fissativo acrilico murale          | 12.00 | Via Lecce 18         |     55.75 |
+| Finitura decorativa spatolata      |  5.00 | Via Lecce 18         |     55.75 |
+| Pittura silossanica per esterni    |  6.50 | Via Lecce 18         |     55.75 |
+| Pittura antimuffa                  |  7.50 | Via Lecce 18         |     55.75 |
+| Smalto sintetico lucido            | 11.00 | Via Lecce 18         |     55.75 |
+| Smalto acrilico all?acqua          | 12.00 | Via Lecce 18         |     55.75 |
+| Smalto acrilico all?acqua          | 12.00 | Via Lecce 18         |     55.75 |
+| Idropittura lavabile supercoprente | 10.00 | Via Lecce 18         |     55.75 |
+| Idropittura traspirante interna    |  8.00 | Via Lecce 18         |     55.75 |
+| Fondo aggrappante universale       |  9.00 | Via Cagliari 19      |     63.00 |
+| Idropittura termoisolante          |  4.50 | Via Cagliari 19      |     63.00 |
+| Smalto antiruggine all?acqua       | 11.00 | Via Cagliari 19      |     63.00 |
+| Pittura al quarzo per esterni      |  6.00 | Via Cagliari 19      |     63.00 |
+| Fissativo acrilico murale          | 12.00 | Via Cagliari 19      |     63.00 |
+| Finitura decorativa spatolata      |  5.00 | Via Cagliari 19      |     63.00 |
+| Pittura silossanica per esterni    |  6.50 | Via Cagliari 19      |     63.00 |
+| Pittura antimuffa                  |  7.50 | Via Cagliari 19      |     63.00 |
+| Smalto sintetico lucido            | 11.00 | Via Cagliari 19      |     63.00 |
+| Smalto acrilico all?acqua          | 12.00 | Via Cagliari 19      |     63.00 |
+| Smalto acrilico all?acqua          | 12.00 | Via Cagliari 19      |     63.00 |
+| Idropittura lavabile supercoprente | 10.00 | Via Cagliari 19      |     63.00 |
+| Idropittura traspirante interna    |  8.00 | Via Cagliari 19      |     63.00 |
+| Fondo aggrappante universale       |  9.00 | Via Taranto 20       |     72.25 |
+| Idropittura termoisolante          |  4.50 | Via Taranto 20       |     72.25 |
+| Smalto antiruggine all?acqua       | 11.00 | Via Taranto 20       |     72.25 |
+| Pittura al quarzo per esterni      |  6.00 | Via Taranto 20       |     72.25 |
+| Fissativo acrilico murale          | 12.00 | Via Taranto 20       |     72.25 |
+| Finitura decorativa spatolata      |  5.00 | Via Taranto 20       |     72.25 |
+| Pittura silossanica per esterni    |  6.50 | Via Taranto 20       |     72.25 |
+| Pittura antimuffa                  |  7.50 | Via Taranto 20       |     72.25 |
+| Smalto sintetico lucido            | 11.00 | Via Taranto 20       |     72.25 |
+| Smalto acrilico all?acqua          | 12.00 | Via Taranto 20       |     72.25 |
+| Smalto acrilico all?acqua          | 12.00 | Via Taranto 20       |     72.25 |
+| Idropittura lavabile supercoprente | 10.00 | Via Taranto 20       |     72.25 |
+| Idropittura traspirante interna    |  8.00 | Via Taranto 20       |     72.25 |
+| Fondo aggrappante universale       |  9.00 | Via Latina 21        |     50.50 |
+| Idropittura termoisolante          |  4.50 | Via Latina 21        |     50.50 |
+| Smalto antiruggine all?acqua       | 11.00 | Via Latina 21        |     50.50 |
+| Pittura al quarzo per esterni      |  6.00 | Via Latina 21        |     50.50 |
+| Fissativo acrilico murale          | 12.00 | Via Latina 21        |     50.50 |
+| Finitura decorativa spatolata      |  5.00 | Via Latina 21        |     50.50 |
+| Pittura silossanica per esterni    |  6.50 | Via Latina 21        |     50.50 |
+| Pittura antimuffa                  |  7.50 | Via Latina 21        |     50.50 |
+| Smalto sintetico lucido            | 11.00 | Via Latina 21        |     50.50 |
+| Smalto acrilico all?acqua          | 12.00 | Via Latina 21        |     50.50 |
+| Smalto acrilico all?acqua          | 12.00 | Via Latina 21        |     50.50 |
+| Idropittura lavabile supercoprente | 10.00 | Via Latina 21        |     50.50 |
+| Idropittura traspirante interna    |  8.00 | Via Latina 21        |     50.50 |
+| Fondo aggrappante universale       |  9.00 | Via Savona 22        |     78.00 |
+| Idropittura termoisolante          |  4.50 | Via Savona 22        |     78.00 |
+| Smalto antiruggine all?acqua       | 11.00 | Via Savona 22        |     78.00 |
+| Pittura al quarzo per esterni      |  6.00 | Via Savona 22        |     78.00 |
+| Fissativo acrilico murale          | 12.00 | Via Savona 22        |     78.00 |
+| Finitura decorativa spatolata      |  5.00 | Via Savona 22        |     78.00 |
+| Pittura silossanica per esterni    |  6.50 | Via Savona 22        |     78.00 |
+| Pittura antimuffa                  |  7.50 | Via Savona 22        |     78.00 |
+| Smalto sintetico lucido            | 11.00 | Via Savona 22        |     78.00 |
+| Smalto acrilico all?acqua          | 12.00 | Via Savona 22        |     78.00 |
+| Smalto acrilico all?acqua          | 12.00 | Via Savona 22        |     78.00 |
+| Idropittura lavabile supercoprente | 10.00 | Via Savona 22        |     78.00 |
+| Idropittura traspirante interna    |  8.00 | Via Savona 22        |     78.00 |
+| Fondo aggrappante universale       |  9.00 | Via L?Aquila 23      |     88.75 |
+| Idropittura termoisolante          |  4.50 | Via L?Aquila 23      |     88.75 |
+| Smalto antiruggine all?acqua       | 11.00 | Via L?Aquila 23      |     88.75 |
+| Pittura al quarzo per esterni      |  6.00 | Via L?Aquila 23      |     88.75 |
+| Fissativo acrilico murale          | 12.00 | Via L?Aquila 23      |     88.75 |
+| Finitura decorativa spatolata      |  5.00 | Via L?Aquila 23      |     88.75 |
+| Pittura silossanica per esterni    |  6.50 | Via L?Aquila 23      |     88.75 |
+| Pittura antimuffa                  |  7.50 | Via L?Aquila 23      |     88.75 |
+| Smalto sintetico lucido            | 11.00 | Via L?Aquila 23      |     88.75 |
+| Smalto acrilico all?acqua          | 12.00 | Via L?Aquila 23      |     88.75 |
+| Smalto acrilico all?acqua          | 12.00 | Via L?Aquila 23      |     88.75 |
+| Idropittura lavabile supercoprente | 10.00 | Via L?Aquila 23      |     88.75 |
+| Idropittura traspirante interna    |  8.00 | Via L?Aquila 23      |     88.75 |
+| Fondo aggrappante universale       |  9.00 | Via Pescara 24       |     60.00 |
+| Idropittura termoisolante          |  4.50 | Via Pescara 24       |     60.00 |
+| Smalto antiruggine all?acqua       | 11.00 | Via Pescara 24       |     60.00 |
+| Pittura al quarzo per esterni      |  6.00 | Via Pescara 24       |     60.00 |
+| Fissativo acrilico murale          | 12.00 | Via Pescara 24       |     60.00 |
+| Finitura decorativa spatolata      |  5.00 | Via Pescara 24       |     60.00 |
+| Pittura silossanica per esterni    |  6.50 | Via Pescara 24       |     60.00 |
+| Pittura antimuffa                  |  7.50 | Via Pescara 24       |     60.00 |
+| Smalto sintetico lucido            | 11.00 | Via Pescara 24       |     60.00 |
+| Smalto acrilico all?acqua          | 12.00 | Via Pescara 24       |     60.00 |
+| Smalto acrilico all?acqua          | 12.00 | Via Pescara 24       |     60.00 |
+| Idropittura lavabile supercoprente | 10.00 | Via Pescara 24       |     60.00 |
+| Idropittura traspirante interna    |  8.00 | Via Pescara 24       |     60.00 |
+| Fondo aggrappante universale       |  9.00 | Via Rimini 25        |     67.25 |
+| Idropittura termoisolante          |  4.50 | Via Rimini 25        |     67.25 |
+| Smalto antiruggine all?acqua       | 11.00 | Via Rimini 25        |     67.25 |
+| Pittura al quarzo per esterni      |  6.00 | Via Rimini 25        |     67.25 |
+| Fissativo acrilico murale          | 12.00 | Via Rimini 25        |     67.25 |
+| Finitura decorativa spatolata      |  5.00 | Via Rimini 25        |     67.25 |
+| Pittura silossanica per esterni    |  6.50 | Via Rimini 25        |     67.25 |
+| Pittura antimuffa                  |  7.50 | Via Rimini 25        |     67.25 |
+| Smalto sintetico lucido            | 11.00 | Via Rimini 25        |     67.25 |
+| Smalto acrilico all?acqua          | 12.00 | Via Rimini 25        |     67.25 |
+| Smalto acrilico all?acqua          | 12.00 | Via Rimini 25        |     67.25 |
+| Idropittura lavabile supercoprente | 10.00 | Via Rimini 25        |     67.25 |
+| Idropittura traspirante interna    |  8.00 | Via Rimini 25        |     67.25 |
+| Fondo aggrappante universale       |  9.00 | Via Cuneo 26         |     82.50 |
+| Idropittura termoisolante          |  4.50 | Via Cuneo 26         |     82.50 |
+| Smalto antiruggine all?acqua       | 11.00 | Via Cuneo 26         |     82.50 |
+| Pittura al quarzo per esterni      |  6.00 | Via Cuneo 26         |     82.50 |
+| Fissativo acrilico murale          | 12.00 | Via Cuneo 26         |     82.50 |
+| Finitura decorativa spatolata      |  5.00 | Via Cuneo 26         |     82.50 |
+| Pittura silossanica per esterni    |  6.50 | Via Cuneo 26         |     82.50 |
+| Pittura antimuffa                  |  7.50 | Via Cuneo 26         |     82.50 |
+| Smalto sintetico lucido            | 11.00 | Via Cuneo 26         |     82.50 |
+| Smalto acrilico all?acqua          | 12.00 | Via Cuneo 26         |     82.50 |
+| Smalto acrilico all?acqua          | 12.00 | Via Cuneo 26         |     82.50 |
+| Idropittura lavabile supercoprente | 10.00 | Via Cuneo 26         |     82.50 |
+| Idropittura traspirante interna    |  8.00 | Via Cuneo 26         |     82.50 |
+| Fondo aggrappante universale       |  9.00 | Via Udine 27         |     90.00 |
+| Idropittura termoisolante          |  4.50 | Via Udine 27         |     90.00 |
+| Smalto antiruggine all?acqua       | 11.00 | Via Udine 27         |     90.00 |
+| Pittura al quarzo per esterni      |  6.00 | Via Udine 27         |     90.00 |
+| Fissativo acrilico murale          | 12.00 | Via Udine 27         |     90.00 |
+| Finitura decorativa spatolata      |  5.00 | Via Udine 27         |     90.00 |
+| Pittura silossanica per esterni    |  6.50 | Via Udine 27         |     90.00 |
+| Pittura antimuffa                  |  7.50 | Via Udine 27         |     90.00 |
+| Smalto sintetico lucido            | 11.00 | Via Udine 27         |     90.00 |
+| Smalto acrilico all?acqua          | 12.00 | Via Udine 27         |     90.00 |
+| Smalto acrilico all?acqua          | 12.00 | Via Udine 27         |     90.00 |
+| Idropittura lavabile supercoprente | 10.00 | Via Udine 27         |     90.00 |
+| Idropittura traspirante interna    |  8.00 | Via Udine 27         |     90.00 |
+| Fondo aggrappante universale       |  9.00 | Via Vercelli 28      |     54.75 |
+| Idropittura termoisolante          |  4.50 | Via Vercelli 28      |     54.75 |
+| Smalto antiruggine all?acqua       | 11.00 | Via Vercelli 28      |     54.75 |
+| Pittura al quarzo per esterni      |  6.00 | Via Vercelli 28      |     54.75 |
+| Fissativo acrilico murale          | 12.00 | Via Vercelli 28      |     54.75 |
+| Finitura decorativa spatolata      |  5.00 | Via Vercelli 28      |     54.75 |
+| Pittura silossanica per esterni    |  6.50 | Via Vercelli 28      |     54.75 |
+| Pittura antimuffa                  |  7.50 | Via Vercelli 28      |     54.75 |
+| Smalto sintetico lucido            | 11.00 | Via Vercelli 28      |     54.75 |
+| Smalto acrilico all?acqua          | 12.00 | Via Vercelli 28      |     54.75 |
+| Smalto acrilico all?acqua          | 12.00 | Via Vercelli 28      |     54.75 |
+| Idropittura lavabile supercoprente | 10.00 | Via Vercelli 28      |     54.75 |
+| Idropittura traspirante interna    |  8.00 | Via Vercelli 28      |     54.75 |
+| Fondo aggrappante universale       |  9.00 | Via Piacenza 29      |     66.00 |
+| Idropittura termoisolante          |  4.50 | Via Piacenza 29      |     66.00 |
+| Smalto antiruggine all?acqua       | 11.00 | Via Piacenza 29      |     66.00 |
+| Pittura al quarzo per esterni      |  6.00 | Via Piacenza 29      |     66.00 |
+| Fissativo acrilico murale          | 12.00 | Via Piacenza 29      |     66.00 |
+| Finitura decorativa spatolata      |  5.00 | Via Piacenza 29      |     66.00 |
+| Pittura silossanica per esterni    |  6.50 | Via Piacenza 29      |     66.00 |
+| Pittura antimuffa                  |  7.50 | Via Piacenza 29      |     66.00 |
+| Smalto sintetico lucido            | 11.00 | Via Piacenza 29      |     66.00 |
+| Smalto acrilico all?acqua          | 12.00 | Via Piacenza 29      |     66.00 |
+| Smalto acrilico all?acqua          | 12.00 | Via Piacenza 29      |     66.00 |
+| Idropittura lavabile supercoprente | 10.00 | Via Piacenza 29      |     66.00 |
+| Idropittura traspirante interna    |  8.00 | Via Piacenza 29      |     66.00 |
+| Fondo aggrappante universale       |  9.00 | Via Mantova 30       |     74.25 |
+| Idropittura termoisolante          |  4.50 | Via Mantova 30       |     74.25 |
+| Smalto antiruggine all?acqua       | 11.00 | Via Mantova 30       |     74.25 |
+| Pittura al quarzo per esterni      |  6.00 | Via Mantova 30       |     74.25 |
+| Fissativo acrilico murale          | 12.00 | Via Mantova 30       |     74.25 |
+| Finitura decorativa spatolata      |  5.00 | Via Mantova 30       |     74.25 |
+| Pittura silossanica per esterni    |  6.50 | Via Mantova 30       |     74.25 |
+| Pittura antimuffa                  |  7.50 | Via Mantova 30       |     74.25 |
+| Smalto sintetico lucido            | 11.00 | Via Mantova 30       |     74.25 |
+| Smalto acrilico all?acqua          | 12.00 | Via Mantova 30       |     74.25 |
+| Smalto acrilico all?acqua          | 12.00 | Via Mantova 30       |     74.25 |
+| Idropittura lavabile supercoprente | 10.00 | Via Mantova 30       |     74.25 |
+| Idropittura traspirante interna    |  8.00 | Via Mantova 30       |     74.25 |
++------------------------------------+-------+----------------------+-----------+
+=======
+Quali sono i prodotti di pittura in grado di coprire l'intera metratura degli appartamenti
+=======
+SELECT
+pp.nome AS nome_pr_pit,
+pp.resa,
+ap.indirizzo,
+ap.metratura
+FROM prodotti_pittura AS pp
+JOIN appartamenti AS ap ON pp.resa > ap.metratura;
+Empty set (0.012 sec)

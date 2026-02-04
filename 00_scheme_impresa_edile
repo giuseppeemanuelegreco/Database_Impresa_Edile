@@ -1,0 +1,70 @@
+00_scheme_impresa_edile
+=======
+Crea le tabelle:
+- Appartamenti;
+- Prodotti muratura;
+- Prodotti pittura;
+- Uso prodotti muratura;
+- Uso prodotti pittura.
+=======
+Tabella appartamenti
+=======
+CREATE TABLE appartamenti (
+    id INT NOT NULL AUTO_INCREMENT,
+    indirizzo VARCHAR(150) NOT NULL,
+    piano INT NOT NULL,
+    metratura DECIMAL(6,2) NOT NULL, 
+    numero_vani INT NOT NULL,
+    stato_lavori ENUM('progettazione','in corso', 'sospeso','completo') NOT NULL,
+    PRIMARY KEY (id)
+);
+=======
+Tabella prodotti_muratura
+=======
+CREATE TABLE prodotti_muratura (
+    id INT NOT NULL AUTO_INCREMENT,
+    nome VARCHAR(150) NOT NULL,
+    tipo VARCHAR(50) NOT NULL,
+    costo_unitario DECIMAL(5,2) NOT NULL,   
+    peso_unitario DECIMAL(5,2) NOT NULL,    
+    dimensioni DECIMAL(5,2) NOT NULL,
+    PRIMARY KEY (id)       
+);
+=======
+Tabella prodotti_pittura
+=======
+CREATE TABLE prodotti_pittura (
+    id INT NOT NULL AUTO_INCREMENT,
+    nome VARCHAR(150) NOT NULL,
+    tipo VARCHAR(50) NOT NULL,
+    colore VARCHAR(50),
+    costo_unitario DECIMAL(5,2) NOT NULL,
+    resa DECIMAL(5,2) NOT NULL,
+    PRIMARY KEY (id)              
+);
+=======
+Tabella uso_prodotti_muratura
+=======
+CREATE TABLE uso_prodotti_muratura (
+id INT NOT NULL AUTO_INCREMENT,
+id_appartamenti INT NOT NULL,
+id_prodotti_muratura INT NOT NULL,
+n_unita INT NULL,
+costo_tot INT NULL,
+PRIMARY KEY (id),
+FOREIGN KEY (id_appartamenti) REFERENCES appartamenti(id),
+FOREIGN KEY (id_prodotti_muratura) REFERENCES prodotti_muratura(id)
+);
+=======
+Tabella uso_prodotti_pittura
+=======
+CREATE TABLE uso_prodotti_pittura (
+id INT NOT NULL AUTO_INCREMENT,
+id_appartamenti INT NOT NULL,
+id_prodotti_pittura INT NOT NULL,
+n_unita INT NULL,
+costo_tot INT NULL,
+PRIMARY KEY (id),
+FOREIGN KEY (id_appartamenti) REFERENCES appartamenti(id),
+FOREIGN KEY (id_prodotti_pittura) REFERENCES prodotti_pittura(id)
+);

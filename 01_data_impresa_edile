@@ -1,0 +1,187 @@
+01_data_impresa_edile
+=======
+Inserisci dati nelle tabelle
+=======
+Dati tabella appartamenti
+=======
+INSERT INTO appartamenti
+(indirizzo, piano, metratura, numero_vani, stato_lavori)
+VALUES
+('Via Roma 1', 1, 55.50, 2, 'progettazione'),
+('Via Milano 2', 2, 68.75, 3, 'in corso'),
+('Via Torino 3', 3, 75.00, 3, 'in corso'),
+('Via Napoli 4', 1, 48.20, 2, 'sospeso'),
+('Via Firenze 5', 2, 82.40, 4, 'completo'),
+('Via Bologna 6', 3, 90.00, 4, 'in corso'),
+('Via Genova 7', 4, 60.30, 3, 'progettazione'),
+('Via Palermo 8', 1, 45.00, 2, 'completo'),
+('Via Venezia 9', 2, 70.50, 3, 'in corso'),
+('Via Bari 10', 3, 85.75, 4, 'sospeso'),
+('Via Verona 11', 4, 95.00, 5, 'completo'),
+('Via Pisa 12', 1, 52.25, 2, 'progettazione'),
+('Via Parma 13', 2, 68.00, 3, 'in corso'),
+('Via Trieste 14', 3, 77.50, 3, 'completo'),
+('Via Modena 15', 1, 49.00, 2, 'sospeso'),
+('Via Reggio Emilia 16', 2, 80.25, 4, 'in corso'),
+('Via Ancona 17', 3, 92.50, 4, 'completo'),
+('Via Lecce 18', 4, 55.75, 2, 'progettazione'),
+('Via Cagliari 19', 1, 63.00, 3, 'in corso'),
+('Via Taranto 20', 2, 72.25, 3, 'sospeso'),
+('Via Latina 21', 3, 50.50, 2, 'completo'),
+('Via Savona 22', 1, 78.00, 4, 'in corso'),
+('Via L’Aquila 23', 2, 88.75, 4, 'completo'),
+('Via Pescara 24', 3, 60.00, 3, 'progettazione'),
+('Via Rimini 25', 4, 67.25, 3, 'in corso'),
+('Via Cuneo 26', 1, 82.50, 4, 'sospeso'),
+('Via Udine 27', 2, 90.00, 4, 'completo'),
+('Via Vercelli 28', 3, 54.75, 2, 'progettazione'),
+('Via Piacenza 29', 4, 66.00, 3, 'in corso'),
+('Via Mantova 30', 1, 74.25, 3, 'completo');
+=======
+Dati tabella prodotti_muratura
+=======
+INSERT INTO prodotti_muratura
+(nome, tipo, costo_unitario, peso_unitario, dimensioni)
+VALUES
+('Cemento Portland 32,5 N sacco 25kg', 'Cemento', 5.50, 25.00, 0.04),
+('Cemento rapido sacco 25kg', 'Cemento', 6.80, 25.00, 0.04),
+('Mattone pieno 25x12x6,5 cm', 'Mattone', 0.55, 2.50, 0.02),
+('Mattone forato 25x12x6,5 cm', 'Mattone', 0.45, 2.20, 0.02),
+('Blocco in cemento 40x20x20 cm', 'Blocco', 2.60, 12.00, 0.16),
+('Blocco in laterizio 30x20x20 cm', 'Blocco', 2.10, 10.50, 0.12),
+('Calce idrata sacco 20kg', 'Calce', 4.00, 20.00, 0.03),
+('Malta premiscelata sacco 25kg', 'Malta', 6.20, 25.00, 0.03),
+('Intonaco premiscelato sacco 30kg', 'Intonaco', 7.80, 30.00, 0.04),
+('Rete elettrosaldata 2x1 m', 'Accessorio', 10.00, 5.00, 2.00),
+('Sabbia edilizia lavata sacco 25kg', 'Aggregato', 3.20, 25.00, 0.04),
+('Ghiaia fine per calcestruzzo sacco 25kg', 'Aggregato', 3.80, 25.00, 0.04);
+=======
+Dati tabella prodotti_pittura
+=======
+INSERT INTO prodotti_pittura
+(nome, tipo, colore, costo_unitario, resa)
+VALUES
+('Idropittura traspirante interna', 'Idropittura', 'Bianco', 18.50, 8.00),
+('Idropittura lavabile supercoprente', 'Idropittura', 'Bianco', 24.00, 10.00),
+('Smalto acrilico all’acqua', 'Smalto', 'Bianco', 22.50, 12.00),
+('Smalto acrilico all’acqua', 'Smalto', 'Grigio perla', 23.00, 12.00),
+('Smalto sintetico lucido', 'Smalto', 'Avorio', 26.00, 11.00),
+('Pittura antimuffa', 'Idropittura', 'Bianco', 28.00, 7.50),
+('Pittura silossanica per esterni', 'Idropittura', 'Beige', 32.00, 6.50),
+('Finitura decorativa spatolata', 'Decorativa', 'Grigio cemento', 35.00, 5.00),
+('Fissativo acrilico murale', 'Primer', 'Trasparente', 15.00, 12.00),
+('Pittura al quarzo per esterni', 'Idropittura', 'Bianco', 30.00, 6.00),
+('Smalto antiruggine all’acqua', 'Smalto', 'Verde', 27.50, 11.00),
+('Idropittura termoisolante', 'Idropittura', 'Bianco', 38.00, 4.50),
+('Fondo aggrappante universale', 'Primer', 'Bianco', 17.50, 9.00);
+=======
+Dati tabella uso_prodotti_muratori
+=======
+INSERT INTO uso_prodotti_muratura 
+(id_appartamenti, id_prodotti_muratura, n_unita, costo_tot)
+VALUES
+(2, 1, 20, 205.50),  
+(2, 3, 50, 500.55),   
+(3, 2, 15, 156.80),   
+(3, 4, 100, 1000.45), 
+(4, 5, 30, 302.60),  
+(4, 6, 25, 252.10),   
+(5, 7, 40, 404.00),   
+(5, 8, 60, 606.20),  
+(6, 9, 35, 357.80),   
+(6, 10, 10, 1010.00),     
+(8, 3, 45, 450.55),    
+(8, 4, 60, 600.45),    
+(9, 1, 20, 205.50),    
+(9, 2, 35, 356.80),    
+(9, 5, 15, 152.60),    
+(10, 3, 40, 400.55),   
+(10, 6, 20, 202.10),   
+(11, 1, 50, 505.50),   
+(11, 2, 25, 256.80),   
+(13, 4, 30, 300.45),   
+(13, 7, 10, 104.00),   
+(14, 5, 20, 202.60),   
+(14, 8, 15, 156.20),   
+(15, 9, 10, 107.80),   
+(15, 10, 5, 510.00),   
+(16, 1, 35, 355.50),   
+(16, 2, 40, 406.80),   
+(17, 3, 25, 250.55),   
+(17, 4, 30, 300.45),   
+(19, 5, 20, 202.60),   
+(19, 6, 15, 152.10),   
+(20, 7, 50, 504.00),   
+(20, 8, 20, 206.20),   
+(21, 9, 10, 107.80),   
+(21, 10, 5, 510.00),   
+(22, 1, 30, 305.50),   
+(22, 2, 25, 256.80),   
+(23, 3, 15, 150.55),   
+(23, 4, 20, 200.45),   
+(25, 5, 25, 252.60),   
+(25, 6, 30, 302.10),   
+(26, 7, 10, 104.00),   
+(26, 8, 20, 206.20),   
+(27, 9, 15, 157.80),   
+(27, 10, 10, 1010.00), 
+(29, 1, 20, 205.50),   
+(29, 2, 25, 256.80),   
+(30, 3, 30, 300.55),   
+(30, 4, 35, 350.45);   
+=======
+Dati tabella uso_prodotti_pittura
+=======
+INSERT INTO uso_prodotti_pittura 
+(id_appartamenti, id_prodotti_pittura, n_unita, costo_tot)
+VALUES
+(2, 1, 10, 185.00),
+(2, 3, 5, 112.50),
+(3, 2, 8, 192.00),
+(3, 4, 6, 138.00),
+(4, 5, 12, 312.00),
+(4, 6, 7, 196.00),
+(5, 7, 9, 288.00),
+(5, 8, 4, 140.00),
+(6, 9, 3, 45.00),
+(6, 10, 6, 180.00),
+(8, 1, 5, 92.50),
+(8, 2, 8, 192.00),
+(9, 3, 7, 157.50),
+(9, 4, 10, 230.00),
+(10, 5, 6, 156.00),
+(10, 6, 9, 252.00),
+(11, 7, 10, 320.00),
+(11, 8, 3, 105.00),
+(13, 1, 8, 148.00),
+(13, 2, 6, 144.00),
+(14, 3, 9, 202.50),
+(14, 4, 7, 161.00),
+(15, 5, 5, 130.00),
+(15, 6, 4, 112.00),
+(16, 7, 6, 192.00),
+(16, 8, 8, 280.00),
+(17, 9, 5, 75.00),
+(17, 10, 4, 120.00),
+(19, 1, 7, 129.50),
+(19, 2, 6, 144.00),
+(20, 3, 5, 112.50),
+(20, 4, 8, 184.00),
+(21, 5, 9, 234.00),
+(21, 6, 3, 84.00),
+(22, 7, 6, 192.00),
+(22, 8, 5, 175.00),
+(23, 1, 8, 148.00),
+(23, 2, 7, 168.00),
+(25, 3, 6, 135.00),
+(25, 4, 4, 92.00),
+(26, 5, 5, 130.00),
+(26, 6, 3, 84.00),
+(27, 7, 7, 224.00),
+(27, 8, 6, 210.00),
+(29, 1, 8, 148.00),
+(29, 2, 5, 120.00),
+(30, 3, 9, 202.50),
+(30, 4, 6, 138.00);
+
+
